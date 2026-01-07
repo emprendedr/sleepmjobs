@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duerme Mejor, Vive Mejor | Consulta Gratis</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header y Hero */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Sección de Videos */
+        .video-section {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin: 50px 0;
+        }
+
+        .video-container {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .video-container:hover {
+            transform: translateY(-5px);
+        }
+
+        .video-title {
+            color: #182848;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #4b6cb7;
+            display: inline-block;
+            font-size: 1.8rem;
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 */
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            background: #000;
+        }
+
+        .video-wrapper iframe,
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            background: linear-gradient(45deg, #3a5fc9, #182848);
+        }
+
+        .video-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        /* Botón de Testimonios */
+        .testimonial-btn-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .testimonial-btn {
+            background: linear-gradient(90deg, #ff7e5f, #feb47b);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(255, 126, 95, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 126, 95, 0.6);
+        }
+
+        /* Sección de Testimonios */
+        #testimonios {
+            background: white;
+            padding: 50px 30px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            display: none; /* Oculto inicialmente */
+        }
+
+        #testimonios.active {
+            display: block;
+            animation: fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .testimonios-title {
+            text-align: center;
+            color: #182848;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .testimonial-card {
+            background: #f8fafc;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #4b6cb7;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+
+        .testimonial-author {
+            font-weight: bold;
+            color: #182848;
+            text-align: right;
+        }
+
+        /* Sección de Cierre */
+        .cta-section {
+            background: linear-gradient(90deg, #4b6cb7, #182848);
+            color: white;
+            padding: 60px 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 60px 0 100px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-subtitle {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .cta-button {
+            padding: 20px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            min-width: 280px;
+        }
+
+        .cta-button.share {
+            background: white;
+            color: #4b6cb7;
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .cta-button.share:hover {
+            background: #f0f0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-button.agendar {
+            background: linear-gradient(90deg, #ffd166, #ffb347);
+            color: #182848;
+            box-shadow: 0 5px 15px rgba(255, 179, 71, 0.4);
+        }
+
+        .cta-button.agendar:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 179, 71, 0.6);
+        }
+
+        /* Botón flotante de WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.2rem;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.5);
+            z-index: 100;
+            animation: float 3s ease-in-out infinite;
+            text-decoration: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .whatsapp-float:hover {
+            background: linear-gradient(135deg, #1da851, #0e6e5e);
+            animation: none;
+            transform: scale(1.1);
+        }
+
+        .whatsapp-text {
+            position: absolute;
+            right: 80px;
+            background: #25d366;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .whatsapp-float:hover .whatsapp-text {
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            header p { font-size: 1.1rem; }
+            .cta-title { font-size: 2rem; }
+            .cta-button { min-width: 100%; }
+            .testimonial-grid { grid-template-columns: 1fr; }
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+                bottom: 20px;
+                right: 20px;
+            }
+            .whatsapp-text { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Principal -->
+    <header>
+        <div class="container">
+            <h1>Duerme Mejor, Vive Mejor</h1>
+            <p>Descubre la solución definitiva para un descanso profundo y reparador. Tecnología avanzada combinada con métodos naturales.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Video de Introducción -->
+        <section class="video-section">
+            <div class="video-container">
+                <h2 class="video-title"><i class="fas fa-play-circle"></i> Tu Transformación Comienza Aquí</h2>
+                <div class="video-wrapper">
+                    <!-- Reemplaza el placeholder con tu video -->
+                    <div class="video-placeholder">
+                        <i class="fas fa-video"></i>
+                        <p>Video de Introducción (30 segundos)</p>
+                        <p><small>Reemplaza este cuadro con tu video</small></p>
+                    </div>
+                    <!-- Para usar tu video, descomenta la línea siguiente y coloca la URL -->
+                    <!-- <video controls poster="intro-thumbnail.jpg"><source src="intro-video.mp4" type="video/mp4"></video> -->
+                </div>
+                <p style="margin-top: 15px; color: #555; text-align: center;">Un breve vistazo a cómo tu vida puede mejorar con un sueño de calidad.</p>
+            </div>
+
+            <!-- Video de Presentación -->
+            <div class="video-container">
+                <h2 class="video-title"><i class="fas fa-chalkboard-teacher"></i> Conoce Nuestra Solución</h2>
+                <div class="video-wrapper">
+                    <!-- Reemplaza el placeholder con tu video -->
+                    <div class="video-placeholder">
+                        <i class="fas fa-film"></i>
+                        <p>Video de Presentación (2-3 minutos)</p>
+                        <p><small>Reemplaza este cuadro con tu video</small></p>
+                    </div>
+                    <!-- Para usar tu video, descomenta la línea siguiente y coloca la URL -->
+                    <!-- <video controls poster="presentation-thumbnail.jpg"><source src="presentation-video.mp4" type="video/mp4"></video> -->
+                </div>
+                <p style="margin-top: 15px; color: #555; text-align: center;">Te explicamos cómo funciona nuestra metodología única para transformar tu descanso.</p>
+            </div>
+        </section>
+
+        <!-- Botón para Mostrar Testimonios -->
+        <div class="testimonial-btn-container">
+            <button class="testimonial-btn" id="btnTestimonios">
+                <i class="fas fa-comment-dots"></i> Ver Historias Reales de Éxito
+            </button>
+        </div>
+
+        <!-- Sección de Testimonios (Oculta inicialmente) -->
+        <section id="testimonios">
+            <h2 class="testimonios-title">Lo Que Dicen Nuestros Clientes</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Después de años de insomnio, por fin puedo dormir toda la noche sin interrupciones. Mi energía durante el día ha cambiado completamente."</p>
+                    <p class="testimonial-author">- Ana M., 42 años</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"La consulta gratuita fue clave. Me entendieron exactamente mi problema y me dieron una solución personalizada. En un mes mi sueño es totalmente distinto."</p>
+                    <p class="testimonial-author">- Carlos R., 35 años</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Recomendaría este servicio a cualquiera. El enfoque integral (tecnología + hábitos) hizo la diferencia. ¡Mi productividad se ha duplicado!"</p>
+                    <p class="testimonial-author">- Laura G., 50 años</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Final de Llamado a la Acción -->
+        <section class="cta-section">
+            <h2 class="cta-title">¿Listo para Transformar tu Sueño?</h2>
+            <p class="cta-subtitle">Comparte esta oportunidad con alguien que lo necesite o toma acción ahora mismo y agenda tu consulta completamente GRATIS.</p>
+            
+            <div class="cta-buttons">
+                <button class="cta-button share" id="btnCompartir">
+                    <i class="fas fa-share-alt"></i> Comparte con alguien que esta información le puede ayudar
+                </button>
+                
+                <a href="https://wa.me/13232850508?text=Hola,%20quiero%20agendar%20mi%20consulta%20GRATIS" target="_blank" class="cta-button agendar">
+                    <i class="fas fa-calendar-check"></i> Agende Ahora - Consulta GRATIS
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Botón Flotante de WhatsApp -->
+    <a href="https://wa.me/13232850508?text=Hola,%20tengo%20interés%20en%20saber%20más%20sobre%20los%20servicios%20para%20dormir%20mejor" 
+       target="_blank" 
+       class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-text">¿Tienes dudas? ¡Escríbenos!</span>
+    </a>
+
+    <script>
+        // Mostrar/Ocultar Testimonios
+        document.getElementById('btnTestimonios').addEventListener('click', function() {
+            const testimoniosSection = document.getElementById('testimonios');
+            testimoniosSection.classList.toggle('active');
+            
+            // Cambiar texto del botón
+            if (testimoniosSection.classList.contains('active')) {
+                this.innerHTML = '<i class="fas fa-eye-slash"></i> Ocultar Testimonios';
+                // Desplazar suavemente a la sección
+                testimoniosSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+                this.innerHTML = '<i class="fas fa-comment-dots"></i> Ver Historias Reales de Éxito';
+            }
+        });
+
+        // Función para Compartir
+        document.getElementById('btnCompartir').addEventListener('click', function() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Duerme Mejor, Vive Mejor',
+                    text: 'Encontré esta solución increíble para problemas de sueño. ¡Mira esto!',
+                    url: window.location.href
+                })
+                .then(() => console.log('Contenido compartido con éxito'))
+                .catch(error => console.log('Error al compartir:', error));
+            } else {
+                // Fallback para navegadores que no soportan Web Share API
+                const shareUrl = `https://wa.me/?text=Mira%20esta%20página%20sobre%20soluciones%20para%20dormir%20mejor:%20${encodeURIComponent(window.location.href)}`;
+                window.open(shareUrl, '_blank');
+            }
+        });
+
+        // Efecto de animación sutil para los contenedores al hacer scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Aplicar animación a las secciones principales
+        document.querySelectorAll('.video-container, .cta-section').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
